@@ -1,0 +1,49 @@
+package infrastructure
+
+import (
+	"encoding/csv"
+	"fmt"
+	"os"
+	"strconv"
+	"strings"
+	
+	"mpp-zmyslek/internal/domain"
+)
+
+// CSVSpellsRepository reads spell definitions from a CSV file.
+type CSVSpellsRepository struct{ filePath string }
+
+// NewCSVSpellsRepository configures spell lookups to read from filePath.
+func NewCSVSpellsRepository(filePath string) *CSVSpellsRepository {
+	return &CSVSpellsRepository{filePath: filePath}
+}
+
+// GetByName finds a spell and parses its level and allowed classes.
+func (repository *CSVSpellsRepository) GetByName(name string) (*domain.Spell, error) {
+	file, err := os.Open(repository.filePath)
+	if err != nil {
+		return nil, fmt.Errorf("failed to open spell file: %w", err)
+	}
+	defer file.Close()
+	rows, err := csv.NewReader(file).ReadAll()
+	if err != nil {
+		return nil, fmt.Errorf("failed to read spell file: %w", err)
+	}
+	for index, row := range rows {
+		if index == 0 {
+			continue
+		}
+		if len(row) < 3 {
+			return nil, fmt.Errorf("invalid spell row %d", index+1)
+		}
+		if !strings.EqualFold(strings.TrimSpace(row[0]), strings.TrimSpace(name)) {
+			continue
+		}
+		level, err := strconv.Atoi(strings.TrimSpace(row[1]))
+		if err != nil {
+			return nil, fmt.Errorf("invalid spell level on row %d: %w", index+1, err)
+		}
+		return domain.NewSpell(strings.TrimSpace(row[0]), level, strings.Split(row[2], ",")), nil
+	}
+	return nil, fmt.Errorf("spell %q not found", name)
+}
