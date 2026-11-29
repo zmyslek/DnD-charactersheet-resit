@@ -3,7 +3,7 @@ func (character *Character) EquipWeapon(weapon *Equipment, slot string) error {
 	if !weapon.IsWeapon() {
 		return ErrNotAWeapon
 	}
-	switch normalize(slot) {
+	switch Normalize(slot) {
 	case MainHandSlot:
 		if character.mainHand != "" {
 			return errors.New("main hand already occupied")
@@ -41,7 +41,7 @@ func (character *Character) EquipShield(shield *Equipment) error {
 
 // Unequip empties one slot: "main hand", "off hand", "armor" or "shield".
 func (character *Character) Unequip(slot string) error {
-	switch normalize(slot) {
+	switch Normalize(slot) {
 	case MainHandSlot:
 		character.mainHand = ""
 	case OffHandSlot:

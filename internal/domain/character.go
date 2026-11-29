@@ -221,7 +221,7 @@ func (character *Character) ApplyAbilityBonus(ability string, points int) error 
 	// *int ensures that the score itself is changed not only a held value
 	var score *int
 	//converts input to lowercase and trimms surrounding spaces, then checks which ability it names
-	switch normalize(ability) {
+	switch Normalize(ability) {
 	//points to the specific ability's for that character field
 	case "strength":
 		score = &character.scores.Str
@@ -262,7 +262,7 @@ func (character *Character) AddSkillProficiencies(skills []string, limit int) {
 			break
 		}
 		//normalizes (lowercase + trimms spaces) current skill then checks that the result isn't empty
-		if normalized := normalize(skill); normalized != "" {
+		if normalized := Normalize(skill); normalized != "" {
 			//appends normalized skill to character's existing proficiencies
 			character.skillProficiencies = append(character.skillProficiencies, normalized)
 			//updates counter

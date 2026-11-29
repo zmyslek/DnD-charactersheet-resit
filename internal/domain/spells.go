@@ -22,7 +22,7 @@ func NewSpell(name string, level int, classes []string) *Spell {
 	//iterates through supplied class names ignoring the index
 	for _, class := range classes {
 		//adds eacg class name after normalizing (lowercase + trimming spaces) it
-		normalized = append(normalized, normalize(class))
+		normalized = append(normalized, Normalize(class))
 	}
 	//creates and returns a spell
 	return &Spell{name: name, level: level, classes: normalized}
@@ -37,5 +37,5 @@ func (spell *Spell) Level() int { return spell.level }
 // AvailableTo reports whether the spell is on the class's spell list.
 func (spell *Spell) AvailableTo(class string) bool {
 	//normalizes the names provided by the caller and then checks whether the normalized name is in the stored class list
-	return slices.Contains(spell.classes, normalize(class))
+	return slices.Contains(spell.classes, Normalize(class))
 }

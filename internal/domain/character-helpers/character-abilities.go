@@ -1,7 +1,7 @@
 // abilityScore returns the score of an ability by its full name, or 10 (a +0 modifier) for an unknown name.
 func (character *Character) abilityScore(ability string) int {
 	scores := character.scores
-	switch normalize(ability) {
+	switch Normalize(ability) {
 	case "strength":
 		return scores.Str
 	case "dexterity":
@@ -21,7 +21,7 @@ func (character *Character) abilityScore(ability string) int {
 
 // IsProficient reports whether the character is proficient in a skill.
 func (character *Character) IsProficient(skill string) bool {
-	return slices.Contains(character.skillProficiencies, normalize(skill))
+	return slices.Contains(character.skillProficiencies, Normalize(skill))
 }
 
 // SkillModifier is the modifier of the skill's ability, plus the proficiency
