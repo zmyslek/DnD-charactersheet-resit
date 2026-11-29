@@ -1,0 +1,57 @@
+[
+  {
+    "Name": "Anakin",
+    "Race": "human",
+    "Class": "paladin",
+    "Level": 1,
+    "Background": "acolyte",
+    "SkillProficiencies": [
+      "athletics",
+      "insight",
+      "insight",
+      "religion"
+    ],
+    "Str": 15,
+    "Dex": 14,
+    "Con": 10,
+    "Int": 19,
+    "Wis": 13,
+    "Cha": 21
+  },
+  {
+    "Name": "Test Hero",
+    "Race": "elf",
+    "Class": "wizard",
+    "Level": 1,
+    "Background": "acolyte",
+    "SkillProficiencies": [
+      "arcana",
+      "history",
+      "insight",
+      "religion"
+    ],
+    "Str": 15,
+    "Dex": 16,
+    "Con": 13,
+    "Int": 12,
+    "Wis": 10,
+    "Cha": 8
+  },
+  {
+    "Name": "Xaden Riorson",
+    "Race": "Human",
+    "Class": "Paladin",
+    "Level": 1,
+    "Background": "Soldier",
+    "SkillProficiencies": [
+      "athletics",
+      "insight"
+    ],
+    "Str": 16,
+    "Dex": 15,
+    "Con": 14,
+    "Int": 13,
+    "Wis": 11,
+    "Cha": 9
+  }
+]

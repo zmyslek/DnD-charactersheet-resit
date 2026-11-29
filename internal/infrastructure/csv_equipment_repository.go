@@ -6,7 +6,7 @@ import (
 	"os"
 	"strings"
 
-	"mpp-zmyslek/internam/domain"
+	"mpp-zmyslek/internal/domain"
 )
 
 // halfPlate is the name the armor rules use for "Half Plate Armor".
@@ -23,7 +23,7 @@ func NewCSVEquipmentRepository(filePath string) *CSVEquipmentRepository {
 }
 
 // GetByName finds equipment using case-insensitive, normalized names.
-//not using the Normalize() function because of the extra half plate condition that needs to be specified
+// not using the Normalize() function because of the extra half plate condition that needs to be specified
 func (r *CSVEquipmentRepository) GetByName(name string) (*domain.Equipment, error) {
 	file, err := os.Open(r.filePath)
 	if err != nil {
@@ -54,7 +54,7 @@ func (r *CSVEquipmentRepository) GetByName(name string) (*domain.Equipment, erro
 
 // normalizeEquipmentName handles aliases used by the equipment CSV and rules.
 func normalizeEquipmentName(name string) string {
-	normalized := Normalize(name)
+	normalized := domain.Normalize(name)
 	if normalized == "half plate armor" {
 		return halfPlate
 	}

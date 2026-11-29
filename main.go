@@ -1,8 +1,10 @@
+//entry point and command dispatch
 package main
 
 import (
-	"flag"
+	//formatted input/output, including printed usage text, prompts, and error messages.
 	"fmt"
+	//accesses command-line arguments, environment variables, standard input/output, and process exit codes.
 	"os"
 )
 
@@ -25,35 +27,23 @@ func main() {
 		usage()
 		os.Exit(1)
 	}
-	cmd := os.Args[1]
-
-	switch cmd {
-	case "create":
-		// You could use the Flag package like this
-		// But feel free to do it differently!
-		createCmd := flag.NewFlagSet("create", flag.ExitOnError)
-		name := createCmd.String("name", "", "character name (required)")
-		err := createCmd.Parse(os.Args[2:])
-		if *name == "" || err != nil {
-			fmt.Println("name is required")
-			createCmd.Usage()
-			os.Exit(2)
-		}
-
-	case "view":
-
-	case "list":
-
-	case "delete":
-
-	case "equip":
-
-	case "learn-spell":
-
-	case "prepare-spell":
-
-	default:
+	commands := map[string]func([]string) int{
+		"serve":         runServe,
+		"create":        runCreate,
+		"view":          runView,
+		"list":          runList,
+		"delete":        runDelete,
+		"equip":         runEquip,
+		"unequip":       runUnequip,
+		"enrich":        runEnrich,
+		"learn-spell":   func(args []string) int { return runSpell("learn-spell", args, false) },
+		"prepare-spell": func(args []string) int { return runSpell("prepare-spell", args, true) },
+		"level":         runLevel,
+	}
+	run, ok := commands[os.Args[1]]
+	if !ok {
 		usage()
 		os.Exit(2)
 	}
+	os.Exit(run(os.Args[2:]))
 }

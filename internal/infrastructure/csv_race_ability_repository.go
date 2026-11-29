@@ -64,5 +64,5 @@ func (repository *CSVRaceAbilityRepository) GetByRace(race string) ([]domain.Rac
 
 // normalizeRaceName makes race names comparable across spaces and hyphens.
 func normalizeRaceName(name string) string {
-	return strings.ReplaceAll(Normalize(name), " ", "-")
+	return strings.ReplaceAll(domain.Normalize(name), " ", "-")
 }

@@ -3,14 +3,14 @@ package domain
 import "strings"
 
 //Converts ability score into its modifier
-//A score of 10 gives a modifier of 0; every 2 points above or below 10 changes the modifier by 1. 
+//A score of 10 gives a modifier of 0; every 2 points above or below 10 changes the modifier by 1.
 //The function also handles negative results correctly, because Go’s integer division truncates toward zero rather than rounding down.
 func AbilityModifier(score int) int {
 	//calculates the initial modifier
 	modifier := (score - 10) / 2
 	//Checks whether the score is below 10 and the difference from 10 is odd
 	//Those are the cases where truncation gives a result one higher than flooring should.
-	if score < 10 && (score - 10) % 2 != 0 {
+	if score < 10 && (score-10)%2 != 0 {
 		//subtracts 1 to correct the result
 		modifier--
 	}
@@ -23,12 +23,12 @@ func ProficiencyBonus(level int) int {
 		return 0
 	}
 	//Calculates the bonus: it starts at 2 and increases by 1 for every four levels. Subtracting 1 puts levels into the intended groups:
-		//Levels 1–4: +2
-		// Levels 5–8: +3
-		// Levels 9–12: +4
-		// Levels 13–16: +5
-		// Levels 17–20: +6
-	return 2 + (level - 1) / 4
+	//Levels 1–4: +2
+	// Levels 5–8: +3
+	// Levels 9–12: +4
+	// Levels 13–16: +5
+	// Levels 17–20: +6
+	return 2 + (level-1)/4
 }
 
 //normalize makes the names comparable regardless of case and surrounding spaces
@@ -41,31 +41,31 @@ func Normalize(value string) string {
 //lookup table for spell slots
 //basically shows how many spell slots are there per spell level
 //used by bards, clerics, druids, sorcerers and wizards (half casters use it at half their level)
-
-var fullCasterSlots = [21] []int {
+//merry christmas (this kind of looks like a christmas tree)
+var fullCasterSlots = [21][]int{
 	// No slots
 	0: {},
 	// Levels 1–20 cover the full character-level progression.
-    1: {2},
-    2: {3},
-    3: {4, 2},
-    4: {4, 3},
-    5: {4, 3, 2},
-    6: {4, 3, 3},
-    7: {4, 3, 3, 1},
-    8: {4, 3, 3, 2},
-    9: {4, 3, 3, 3, 1},
-    10: {4, 3, 3, 3, 2},
-    11: {4, 3, 3, 3, 2, 1},
-    12: {4, 3, 3, 3, 2, 1},
-    13: {4, 3, 3, 3, 2, 1, 1},
-    14: {4, 3, 3, 3, 2, 1, 1},
-    15: {4, 3, 3, 3, 2, 1, 1, 1},
-    16: {4, 3, 3, 3, 2, 1, 1, 1},
-    17: {4, 3, 3, 3, 2, 1, 1, 1, 1},
-    18: {4, 3, 3, 3, 3, 1, 1, 1, 1},
-    19: {4, 3, 3, 3, 3, 2, 1, 1, 1},
-    20: {4, 3, 3, 3, 3, 2, 2, 1, 1},
+	1:  {2},
+	2:  {3},
+	3:  {4, 2},
+	4:  {4, 3},
+	5:  {4, 3, 2},
+	6:  {4, 3, 3},
+	7:  {4, 3, 3, 1},
+	8:  {4, 3, 3, 2},
+	9:  {4, 3, 3, 3, 1},
+	10: {4, 3, 3, 3, 2},
+	11: {4, 3, 3, 3, 2, 1},
+	12: {4, 3, 3, 3, 2, 1},
+	13: {4, 3, 3, 3, 2, 1, 1},
+	14: {4, 3, 3, 3, 2, 1, 1},
+	15: {4, 3, 3, 3, 2, 1, 1, 1},
+	16: {4, 3, 3, 3, 2, 1, 1, 1},
+	17: {4, 3, 3, 3, 2, 1, 1, 1, 1},
+	18: {4, 3, 3, 3, 3, 1, 1, 1, 1},
+	19: {4, 3, 3, 3, 3, 2, 1, 1, 1},
+	20: {4, 3, 3, 3, 3, 2, 2, 1, 1},
 }
 
 //spellSlots returns a map of spell level to the number of slots a character has (depending on class and level)
@@ -99,9 +99,9 @@ func spellSlots(class string, level int) map[int]int {
 	}
 	//reads slot counts for that caster level from the full-caster table
 	for index, count := range fullCasterSlots[level] {
-	//the first table entry is for 1st level slots, so this converts its zero-based index to the spell level
-	//f.ex. a row starting {4, 3} adds 4 slots at key 1 and 3 at key 2
-		slots[index + 1] = count
+		//the first table entry is for 1st level slots, so this converts its zero-based index to the spell level
+		//f.ex. a row starting {4, 3} adds 4 slots at key 1 and 3 at key 2
+		slots[index+1] = count
 	}
 	//returns a completed map (f.ex. map[0:3 1:4 2:2]: 3 cantrips, 4 first-level slots and 2 second-level slots)
 	return slots
@@ -109,7 +109,7 @@ func spellSlots(class string, level int) map[int]int {
 
 // pactMagicSlots returns the warlock's slot count and slot level.
 //Warlocks use a different spellcasting feature in this game’s D&D 5e rules: Pact Magic
-//have a smaller number of slots, and those slots rise in level as the warlock advances. 
+//have a smaller number of slots, and those slots rise in level as the warlock advances.
 //f.ex a level 5 warlock has two 3rd-level slots, rather than a mix of lower-level slots like a typical full caster.
 func pactMagicSlots(level int) (count, slotLevel int) {
 	switch {
@@ -192,11 +192,11 @@ func spellcastingAbility(class string) string {
 //used before character exists (creation form) or while being edited as error protection
 type Spellcasting struct {
 	// "" for classes without spellcasting
-	Ability string     
-	// true for classes that prepare instead of learn spells 
-	Prepares bool        
+	Ability string
+	// true for classes that prepare instead of learn spells
+	Prepares bool
 	// slots by spell level, 0 = cantrips known; nil = can't cast
-	Slots map[int]int 
+	Slots map[int]int
 }
 
 // SpellcastingFor returns the spellcasting of a class at a level.
